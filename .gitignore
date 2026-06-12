@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+build/
+dist/
+
+# Virtual envs
+.venv/
+venv/
+env/
+
+# Test / lint caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Local environment files (only .env.example is committed)
+.env
+.env.*
+!.env.example
+
+# Real Kubernetes secret (only the .example is committed)
+deploy/kubernetes/secret.yaml
+
+# Graphviz intermediates from the diagram generator (PNGs are committed)
+assets/diagrams/*.dot
+assets/diagrams/*.gv
+assets/diagrams/_fahm_icon.png
