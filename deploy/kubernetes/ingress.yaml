@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: roshan-fahm-mcp
+  namespace: roshan-fahm-mcp
+  labels:
+    app.kubernetes.io/name: roshan-fahm-mcp
+  annotations:
+    nginx.ingress.kubernetes.io/backend-protocol: HTTP
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: roshan-fahm-mcp.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: roshan-fahm-mcp
+                port:
+                  number: 8000

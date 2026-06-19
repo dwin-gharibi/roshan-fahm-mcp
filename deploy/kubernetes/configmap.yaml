@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: roshan-fahm-mcp
+  namespace: roshan-fahm-mcp
+  labels:
+    app.kubernetes.io/name: roshan-fahm-mcp
+data:
+  ROSHAN_FAHM__DEFAULT_INSTANCE: "default"
+  ROSHAN_FAHM__LOG_LEVEL: "INFO"
+  ROSHAN_FAHM__INSTANCES__DEFAULT__BASE_URL: "https://fahm.roshan-ai.ir/api"
+  ROSHAN_FAHM__INSTANCES__DEFAULT__VERIFY_SSL: "true"
