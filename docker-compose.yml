@@ -1,0 +1,26 @@
+# Docker Compose for roshan-fahm-mcp.
+#
+# Runs the server over streamable-http on :8000 with TWO named instances
+# (default + onprem). Each instance has its own Fahm base URL and credentials,
+# and tools select between them via the `instance` argument.
+#
+# Configuration is read from a local `.env` file (copy `.env.example` to `.env`
+# and fill in real credentials). The variables there use the nested
+# ROSHAN_FAHM__INSTANCES__<NAME>__* form and are passed through verbatim.
+#
+# Scaling: this server is stateless apart from an in-memory token cache, so you
+# can run multiple replicas behind a load balancer, e.g.:
+#   docker compose up --scale roshan-fahm-mcp=3
+# (remove the fixed host `ports` mapping or front it with a reverse proxy first).
+services:
+  roshan-fahm-mcp:
+    build: .
+    image: roshan-fahm-mcp:latest
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      ROSHAN_FAHM__DEFAULT_INSTANCE: ${ROSHAN_FAHM__DEFAULT_INSTANCE:-default}
+      ROSHAN_FAHM__LOG_LEVEL: ${ROSHAN_FAHM__LOG_LEVEL:-INFO}
+    restart: unless-stopped
