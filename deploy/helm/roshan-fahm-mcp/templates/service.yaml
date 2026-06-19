@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "roshan-fahm-mcp.fullname" . }}
+  labels:
+    {{- include "roshan-fahm-mcp.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.service.type }}
+  ports:
+    - port: {{ .Values.service.port }}
+      targetPort: http
+      protocol: TCP
+      name: http
+  selector:
+    {{- include "roshan-fahm-mcp.selectorLabels" . | nindent 4 }}

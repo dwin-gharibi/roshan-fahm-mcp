@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "roshan-fahm-mcp.fullname" . }}
+  labels:
+    {{- include "roshan-fahm-mcp.labels" . | nindent 4 }}
+data:
+  ROSHAN_FAHM__DEFAULT_INSTANCE: {{ .Values.defaultInstance | quote }}
+  ROSHAN_FAHM__LOG_LEVEL: {{ .Values.logLevel | quote }}
+  {{- range $name, $inst := .Values.instances }}
+  {{- if $inst.base_url }}
+  ROSHAN_FAHM__INSTANCES__{{ $name | upper }}__BASE_URL: {{ $inst.base_url | quote }}
+  {{- end }}
+  {{- if hasKey $inst "verify_ssl" }}
+  ROSHAN_FAHM__INSTANCES__{{ $name | upper }}__VERIFY_SSL: {{ $inst.verify_ssl | quote }}
+  {{- end }}
+  {{- end }}

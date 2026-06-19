@@ -1,0 +1,17 @@
+apiVersion: v2
+name: roshan-fahm-mcp
+description: MCP server for Roshan AI's Fahm (فهم) Persian language service (translation, summarization, generation, correction, classification, information extraction).
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+home: https://www.roshan-ai.ir
+sources:
+  - https://docs.roshan-ai.ir
+keywords:
+  - mcp
+  - roshan
+  - fahm
+  - persian
+  - nlp
+maintainers:
+  - name: Roshan Research
