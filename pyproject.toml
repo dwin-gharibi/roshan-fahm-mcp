@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "roshan-fahm-mcp"
+version = "0.2.0"
+description = "Self-hostable Model Context Protocol (MCP) server wrapping Roshan AI's Fahm (فهم) Persian language service: chat over documents, translation, summarization, text generation, correction, classification and information extraction."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Roshan AI MCP Contributors" }]
+keywords = ["mcp", "roshan", "fahm", "persian", "farsi", "chat", "translation", "summarization", "classification", "llm"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Natural Language :: Persian",
+]
+dependencies = [
+    "mcp>=1.2",
+    "httpx>=0.27",
+    "pydantic>=2",
+    "pydantic-settings>=2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "respx",
+    "ruff",
+]
+
+[project.urls]
+Homepage = "https://www.roshan-ai.ir"
+Documentation = "https://docs.roshan-ai.ir"
+"Source" = "https://github.com/roshan-research/docs"
+
+[project.scripts]
+roshan-fahm-mcp = "roshan_fahm_mcp.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/roshan_fahm_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "W"]
+ignore = ["E501"]
